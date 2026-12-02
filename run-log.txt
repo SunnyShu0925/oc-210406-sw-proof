@@ -1,0 +1,103 @@
+fixture server: http://127.0.0.1:8931/{old,fixed}/  (sw.js served byte-for-byte from git)
+OLD sw.js sha256 source: git show origin/main:ui/public/sw.js
+FIXED sw.js sha256 source: PR branch fix/standalone-doc-notification-target-210406 (commit cc5caa6d12f)
+browser: 138.0.7204.157 (/usr/bin/google-chrome)
+
+================ ARM OLD — sw.js = origin/main (before fix) ================
+[old] real service worker running: http://127.0.0.1:8931/old/sw.js?v=proof
+[old] CDP registrationId=0 versionId=0 status=activated runningStatus=running
+  screenshot: /tmp/oc-210406-sw-proof/old-0-chat-before.png
+[old] CASE question doc target + unrelated chat tab
+  push payload url: ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: question doc target + unrelated chat tab","data":{"url":"ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/old/chat?session=42"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"focus","url":"http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"}]
+  tabs AFTER click:  ["http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=0 repurposedExistingTabs=["http://127.0.0.1:8931/old/chat?session=42"]
+  screenshot: /tmp/oc-210406-sw-proof/old-1-after-ask-tab1.png  (url=http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[old] CASE approval doc target + unrelated tabs
+  push payload url: approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: approval doc target + unrelated tabs","data":{"url":"approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"focus","url":"http://127.0.0.1:8931/old/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"}]
+  tabs AFTER click:  ["http://127.0.0.1:8931/old/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=0 repurposedExistingTabs=[]
+  screenshot: /tmp/oc-210406-sw-proof/old-2-after-approve-tab1.png  (url=http://127.0.0.1:8931/old/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[old] CASE question doc target + matching doc tab (reuse must stay)
+  push payload url: ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: question doc target + matching doc tab (reuse must stay)","data":{"url":"ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/old/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"focus","url":"http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"}]
+  tabs AFTER click:  ["http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=0 repurposedExistingTabs=[]
+  screenshot: /tmp/oc-210406-sw-proof/old-3-after-ask-reuse-tab1.png  (url=http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[old] CASE SPA chat target (rank-0 reuse must stay)
+  push payload url: chat?session=7
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: SPA chat target (rank-0 reuse must stay)","data":{"url":"chat?session=7","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"focus","url":"http://127.0.0.1:8931/old/chat?session=7"}]
+  tabs AFTER click:  ["http://127.0.0.1:8931/old/chat?session=7"]
+  observed: newTabs=0 repurposedExistingTabs=[]
+  screenshot: /tmp/oc-210406-sw-proof/old-4-after-spa-tab1.png  (url=http://127.0.0.1:8931/old/chat?session=7)
+[old] PASS — BUG reproduced: chat tab repurposed to /ask doc
+[old] PASS — BUG reproduced: tab repurposed to /approve doc
+
+================ ARM FIXED — sw.js = PR #210416 (after fix) ================
+[fixed] real service worker running: http://127.0.0.1:8931/fixed/sw.js?v=proof
+[fixed] CDP registrationId=0 versionId=0 status=activated runningStatus=running
+  screenshot: /tmp/oc-210406-sw-proof/fixed-0-chat-before.png
+[fixed] CASE question doc target + unrelated chat tab
+  push payload url: ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: question doc target + unrelated chat tab","data":{"url":"ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/fixed/chat?session=42"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"openWindow","url":"http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"}]
+  materialized openWindow -> real new tab: http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  tabs AFTER click:  ["http://127.0.0.1:8931/fixed/chat?session=42","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=1 repurposedExistingTabs=[]
+  screenshot: /tmp/oc-210406-sw-proof/fixed-1-after-ask-tab1.png  (url=http://127.0.0.1:8931/fixed/chat?session=42)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-1-after-ask-tab2.png  (url=http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[fixed] CASE approval doc target + unrelated tabs
+  push payload url: approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: approval doc target + unrelated tabs","data":{"url":"approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/fixed/chat?session=42","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"openWindow","url":"http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"}]
+  materialized openWindow -> real new tab: http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  tabs AFTER click:  ["http://127.0.0.1:8931/fixed/chat?session=42","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=1 repurposedExistingTabs=[]
+  screenshot: /tmp/oc-210406-sw-proof/fixed-2-after-approve-tab1.png  (url=http://127.0.0.1:8931/fixed/chat?session=42)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-2-after-approve-tab2.png  (url=http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-2-after-approve-tab3.png  (url=http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[fixed] CASE question doc target + matching doc tab (reuse must stay)
+  push payload url: ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: question doc target + matching doc tab (reuse must stay)","data":{"url":"ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/fixed/chat?session=42","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"focus","url":"http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"}]
+  tabs AFTER click:  ["http://127.0.0.1:8931/fixed/chat?session=42","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=0 repurposedExistingTabs=[]
+  screenshot: /tmp/oc-210406-sw-proof/fixed-3-after-ask-reuse-tab1.png  (url=http://127.0.0.1:8931/fixed/chat?session=42)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-3-after-ask-reuse-tab2.png  (url=http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-3-after-ask-reuse-tab3.png  (url=http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[fixed] CASE SPA chat target (rank-0 reuse must stay)
+  push payload url: chat?session=7
+  real Notification shown by shipped push handler: {"title":"OpenClaw","body":"shipped proof: SPA chat target (rank-0 reuse must stay)","data":{"url":"chat?session=7","explicitUrl":true}}
+  tabs BEFORE click: ["http://127.0.0.1:8931/fixed/chat?session=42","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  notificationclick dispatched in real SW context: {"dispatched":true,"settled":["fulfilled"]}
+  shipped handler client calls (openWindow/focus proxied, navigate real): [{"api":"focus","url":"http://127.0.0.1:8931/fixed/chat?session=7"}]
+  tabs AFTER click:  ["http://127.0.0.1:8931/fixed/chat?session=7","http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example","http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"]
+  observed: newTabs=0 repurposedExistingTabs=["http://127.0.0.1:8931/fixed/chat?session=42"]
+  screenshot: /tmp/oc-210406-sw-proof/fixed-4-after-spa-tab1.png  (url=http://127.0.0.1:8931/fixed/chat?session=7)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-4-after-spa-tab2.png  (url=http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+  screenshot: /tmp/oc-210406-sw-proof/fixed-4-after-spa-tab3.png  (url=http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example)
+[fixed] PASS — FIXED: /ask opens NEW tab, chat tab untouched
+[fixed] PASS — FIXED: /approve opens NEW tab, existing tabs untouched
+[fixed] PASS — FIXED: matching /ask doc tab reused, no new tab
+[fixed] PASS — FIXED: SPA chat target still reuses a tab, no new tab
+
+==== SUMMARY: 6/6 checks passed ====

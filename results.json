@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "arm": "old",
+      "name": "BUG reproduced: chat tab repurposed to /ask doc",
+      "ok": true
+    },
+    {
+      "arm": "old",
+      "name": "BUG reproduced: tab repurposed to /approve doc",
+      "ok": true
+    },
+    {
+      "arm": "fixed",
+      "name": "FIXED: /ask opens NEW tab, chat tab untouched",
+      "ok": true
+    },
+    {
+      "arm": "fixed",
+      "name": "FIXED: /approve opens NEW tab, existing tabs untouched",
+      "ok": true
+    },
+    {
+      "arm": "fixed",
+      "name": "FIXED: matching /ask doc tab reused, no new tab",
+      "ok": true
+    },
+    {
+      "arm": "fixed",
+      "name": "FIXED: SPA chat target still reuses a tab, no new tab",
+      "ok": true
+    }
+  ],
+  "runs": {
+    "old": [
+      {
+        "label": "question doc target + unrelated chat tab",
+        "before": [
+          "http://127.0.0.1:8931/old/chat?session=42"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 0,
+        "repurposed": [
+          "http://127.0.0.1:8931/old/chat?session=42"
+        ]
+      },
+      {
+        "label": "approval doc target + unrelated tabs",
+        "before": [
+          "http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/old/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 0,
+        "repurposed": []
+      },
+      {
+        "label": "question doc target + matching doc tab (reuse must stay)",
+        "before": [
+          "http://127.0.0.1:8931/old/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 0,
+        "repurposed": []
+      },
+      {
+        "label": "SPA chat target (rank-0 reuse must stay)",
+        "before": [
+          "http://127.0.0.1:8931/old/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/old/chat?session=7"
+        ],
+        "opened": 0,
+        "repurposed": []
+      }
+    ],
+    "fixed": [
+      {
+        "label": "question doc target + unrelated chat tab",
+        "before": [
+          "http://127.0.0.1:8931/fixed/chat?session=42"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/fixed/chat?session=42",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 1,
+        "repurposed": []
+      },
+      {
+        "label": "approval doc target + unrelated tabs",
+        "before": [
+          "http://127.0.0.1:8931/fixed/chat?session=42",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/fixed/chat?session=42",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example",
+          "http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 1,
+        "repurposed": []
+      },
+      {
+        "label": "question doc target + matching doc tab (reuse must stay)",
+        "before": [
+          "http://127.0.0.1:8931/fixed/chat?session=42",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example",
+          "http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/fixed/chat?session=42",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example",
+          "http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 0,
+        "repurposed": []
+      },
+      {
+        "label": "SPA chat target (rank-0 reuse must stay)",
+        "before": [
+          "http://127.0.0.1:8931/fixed/chat?session=42",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example",
+          "http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "after": [
+          "http://127.0.0.1:8931/fixed/chat?session=7",
+          "http://127.0.0.1:8931/fixed/ask/question%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example",
+          "http://127.0.0.1:8931/fixed/approve/exec%3A1#gatewayUrl=wss%3A%2F%2Fgateway.example"
+        ],
+        "opened": 0,
+        "repurposed": [
+          "http://127.0.0.1:8931/fixed/chat?session=42"
+        ]
+      }
+    ]
+  }
+}
