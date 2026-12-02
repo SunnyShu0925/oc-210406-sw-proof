@@ -1,0 +1,28 @@
+[old] built Control UI loaded; real service worker: http://127.0.0.1:8931/sw.js?v=2026.11.12-cc5caa6d12f0
+[old] served sw.js sha256: d777d0bbd87ed97d6bfee221414cb4b582392cd4073ab816702fa351a2ae7cc5
+[old] registrationId=0 status=activated running=running
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-0-chat-before.png
+  notification shown: tag=ask-1 title="OpenClaw question" target=/ask/question%3A1
+  popup window 0x400011 at (1593,966 360x104) -> physical click (1773,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-1-ask.png
+  tabs: ["http://127.0.0.1:8931/ask/question%3A1"]
+  FAIL — ask opens new tab :: ["http://127.0.0.1:8931/ask/question%3A1"]
+  notification shown: tag=approve-1 title="OpenClaw approval" target=/approve/exec%3A1
+  popup window 0x400022 at (1550,966 360x104) -> physical click (1730,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-2-approve.png
+  tabs: ["http://127.0.0.1:8931/approve/exec%3A1"]
+  FAIL — approve opens new tab; chat+ask preserved :: ["http://127.0.0.1:8931/approve/exec%3A1"]
+  notification shown: tag=ask-2 title="OpenClaw question" target=/ask/question%3A1
+  popup window 0x400033 at (1550,966 360x104) -> physical click (1730,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-3-ask-reuse.png
+  tabs: ["http://127.0.0.1:8931/ask/question%3A1"]
+  FAIL — same-document ask reuses tab (no new tab) :: ["http://127.0.0.1:8931/ask/question%3A1"]
+  notification shown: tag=chat-1 title="OpenClaw message" target=/chat?session=99
+  popup window 0x400041 at (1579,966 360x104) -> physical click (1759,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-old-4-spa-reuse.png
+  tabs: ["http://127.0.0.1:8931/chat?session=99"]
+  FAIL — SPA chat target reuses+navigates chat tab :: ["http://127.0.0.1:8931/chat?session=99"]

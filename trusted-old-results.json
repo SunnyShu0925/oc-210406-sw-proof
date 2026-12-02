@@ -1,0 +1,30 @@
+{
+  "arm": "old",
+  "head": "cc5caa6d12f089aec32bc80cf6551e05cd6470f2",
+  "steps": [
+    {
+      "step": "ask opens new tab",
+      "ok": false,
+      "detail": "[\"http://127.0.0.1:8931/ask/question%3A1\"]",
+      "at": "2026-12-02T06:40:39.778Z"
+    },
+    {
+      "step": "approve opens new tab; chat+ask preserved",
+      "ok": false,
+      "detail": "[\"http://127.0.0.1:8931/approve/exec%3A1\"]",
+      "at": "2026-12-02T06:40:42.719Z"
+    },
+    {
+      "step": "same-document ask reuses tab (no new tab)",
+      "ok": false,
+      "detail": "[\"http://127.0.0.1:8931/ask/question%3A1\"]",
+      "at": "2026-12-02T06:40:47.112Z"
+    },
+    {
+      "step": "SPA chat target reuses+navigates chat tab",
+      "ok": false,
+      "detail": "[\"http://127.0.0.1:8931/chat?session=99\"]",
+      "at": "2026-12-02T06:40:49.637Z"
+    }
+  ]
+}

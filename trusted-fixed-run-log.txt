@@ -1,0 +1,28 @@
+[fixed] built Control UI loaded; real service worker: http://127.0.0.1:8931/sw.js?v=2026.11.12-cc5caa6d12f0
+[fixed] served sw.js sha256: 334ac47a3b050cca19cecbec86d8f8e2e2a8ea5e60cf809113fdf662c828c776
+[fixed] registrationId=0 status=activated running=running
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-0-chat-before.png
+  notification shown: tag=ask-1 title="OpenClaw question" target=/ask/question%3A1
+  popup window 0x400011 at (1578,966 360x104) -> physical click (1758,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-1-ask.png
+  tabs: ["http://127.0.0.1:8931/chat?session=42","http://127.0.0.1:8931/ask/question%3A1"]
+  PASS — ask opens new tab :: ["http://127.0.0.1:8931/chat?session=42","http://127.0.0.1:8931/ask/question%3A1"]
+  notification shown: tag=approve-1 title="OpenClaw approval" target=/approve/exec%3A1
+  popup window 0x400024 at (1583,966 360x104) -> physical click (1763,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-2-approve.png
+  tabs: ["http://127.0.0.1:8931/chat?session=42","http://127.0.0.1:8931/ask/question%3A1","http://127.0.0.1:8931/approve/exec%3A1"]
+  PASS — approve opens new tab; chat+ask preserved :: ["http://127.0.0.1:8931/chat?session=42","http://127.0.0.1:8931/ask/question%3A1","http://127.0.0.1:8931/approve/exec%3A1"]
+  notification shown: tag=ask-2 title="OpenClaw question" target=/ask/question%3A1
+  popup window 0x400036 at (1578,966 360x104) -> physical click (1758,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-3-ask-reuse.png
+  tabs: ["http://127.0.0.1:8931/chat?session=42","http://127.0.0.1:8931/ask/question%3A1","http://127.0.0.1:8931/approve/exec%3A1"]
+  PASS — same-document ask reuses tab (no new tab) :: ["http://127.0.0.1:8931/chat?session=42","http://127.0.0.1:8931/ask/question%3A1","http://127.0.0.1:8931/approve/exec%3A1"]
+  notification shown: tag=chat-1 title="OpenClaw message" target=/chat?session=99
+  popup window 0x400048 at (1566,966 360x104) -> physical click (1746,1018)
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-popup-before-click.png
+  fullscreen: /home/code/github/contributions/pr-210406-evidence/trusted-fixed-4-spa-reuse.png
+  tabs: ["http://127.0.0.1:8931/chat?session=99","http://127.0.0.1:8931/ask/question%3A1","http://127.0.0.1:8931/approve/exec%3A1"]
+  PASS — SPA chat target reuses+navigates chat tab :: ["http://127.0.0.1:8931/chat?session=99","http://127.0.0.1:8931/ask/question%3A1","http://127.0.0.1:8931/approve/exec%3A1"]
